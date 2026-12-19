@@ -1,0 +1,18 @@
+[package]
+name = "dem_viewer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bevy = "0.15.3"
+tiff = "0.9"
+
+# LZW decoding is the hot path: keep dependencies fully optimised even in dev builds.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
